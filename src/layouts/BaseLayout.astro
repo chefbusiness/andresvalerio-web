@@ -13,6 +13,7 @@ import SEO from '@components/SEO.astro';
 import AnnouncementBar from '@components/AnnouncementBar.astro';
 import Header from '@components/Header.astro';
 import Footer from '@components/Footer.astro';
+import ValerioBakerBanner from '@components/ValerioBakerBanner.astro';
 import BestiaFirePopup from '@components/BestiaFirePopup.astro';
 import WhatsAppWidget from '@components/WhatsAppWidget.astro';
 import CookieConsent from '@components/CookieConsent.astro';
@@ -75,15 +76,22 @@ const GSC_VERIFICATION = import.meta.env.PUBLIC_GSC_VERIFICATION;
   <slot name="head" />
 
   <style is:global>
-    /* Barra-promo Bestia Fire fija arriba: define su altura y empuja el header
-       fijo y el contenido para que sigan despejando el header de 72px. */
-    :root { --announce-h: 38px; }
-    #main { padding-top: var(--announce-h); }
+    /* Bestia Fire sigue fija arriba (--announce-h). Valerio Baker es una
+       franja en el flujo, entre esa barra y la cabecera: --vb-gap es el
+       trozo que aún se ve y empuja la cabecera. Al hacer scroll vuelve a 0. */
+    :root {
+      --announce-h: 38px;
+      --vb-h: 63px;
+      --vb-gap: var(--vb-h);
+    }
+    #main { padding-top: 0; }
     @media (max-width: 480px) { :root { --announce-h: 34px; } }
+    @media (max-width: 640px) { :root { --vb-h: 80px; } }
   </style>
 </head>
 <body class={bodyClass} data-hero={heroTheme}>
   <a href="#main" class="skip-link">Saltar al contenido</a>
+  <ValerioBakerBanner />
   <AnnouncementBar />
   <Header />
   <main id="main">
