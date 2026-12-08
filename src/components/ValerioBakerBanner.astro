@@ -1,134 +1,122 @@
 ---
 /**
- * Franja de Valerio Baker (obrador de Andrés Valerio) en todas las páginas.
- * Va en el flujo del documento, entre el contenido y el pie: no es fija, no
- * tapa el header ni los CTA de reservar, contacto o WhatsApp.
+ * Franja fina de Valerio Baker, encima de la cabecera y en el flujo:
+ * se va al hacer scroll. No es fija ni un overlay.
  *
- * El sitio es solo es-DO (`lang` en BaseLayout; el i18n se quitó porque no
- * hay versión en inglés). El copy es español de República Dominicana. Si
- * vuelve un idioma, se traduce aquí.
+ * Bestia Fire sigue fija en el tope. Esta franja ocupa el hueco entre
+ * esa barra y la cabecera; al salir, la cabecera vuelve a su sitio
+ * (justo debajo de Bestia Fire). El enlace del pie es aparte.
  *
- * El logo es el de valeriobaker.com (`/brand/valerio_baker_logo.png`),
- * recortado. No hay oferta, precio ni descuento: la web del obrador no se
- * cita más allá de lo que dice (pan artesanal, restaurantes y tiendas,
- * Santo Domingo y Santiago).
+ * El sitio es solo es-DO. El copy es español de República Dominicana.
+ * Logo real de valeriobaker.com. Sin oferta, precio ni descuento.
  */
 import { VALERIO_BAKER_HREF } from '@utils/valerio-baker';
 ---
 
-<aside class="vb-banner" aria-label="Valerio Baker, nuevo proyecto de Andrés Valerio">
-  <div class="container vb-banner__inner">
-    <img
-      class="vb-banner__logo"
-      src="/brand/valerio-baker-logo.png"
-      alt="Valerio Baker"
-      width="560"
-      height="321"
-      decoding="async"
-    />
-    <div class="vb-banner__copy">
-      <p class="vb-banner__kicker">Nuevo proyecto</p>
-      <p class="vb-banner__text">
-        El obrador de Andrés Valerio. Pan artesanal para restaurantes y tiendas en Santo Domingo y Santiago.
-      </p>
-    </div>
-    <a class="vb-banner__cta" href={VALERIO_BAKER_HREF} target="_blank" rel="noopener">
-      Conoce Valerio Baker
-      <span class="vb-sr"> (se abre en una pestaña nueva)</span>
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-        <path d="M3 8h10m0 0L9 4m4 4L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-    </a>
-  </div>
-</aside>
+<div class="vb-slot">
+  <a class="vb-banner" href={VALERIO_BAKER_HREF} target="_blank" rel="noopener">
+    <span class="container vb-banner__in">
+      <img
+        class="vb-logo"
+        src="/brand/valerio-baker-logo.png"
+        alt=""
+        width="560"
+        height="321"
+        decoding="async"
+      />
+      <span class="vb-copy">
+        <strong>Valerio Baker</strong>
+        <span class="vb-line">El nuevo proyecto de Andrés Valerio</span>
+      </span>
+      <span class="vb-cta">Conoce Valerio Baker →</span>
+      <span class="vb-sr">Se abre en una pestaña nueva</span>
+    </span>
+  </a>
+</div>
+
+<script>
+  function syncVbGap() {
+    const banner = document.querySelector('.vb-banner');
+    if (!banner) return;
+    const root = document.documentElement;
+    const announce = parseFloat(getComputedStyle(root).getPropertyValue('--announce-h')) || 0;
+    const gap = Math.max(0, banner.getBoundingClientRect().bottom - announce);
+    root.style.setProperty('--vb-gap', `${gap}px`);
+  }
+
+  syncVbGap();
+  window.addEventListener('scroll', syncVbGap, { passive: true });
+  window.addEventListener('resize', syncVbGap);
+  document.fonts?.ready.then(syncVbGap);
+</script>
 
 <style>
+  /* El padding superior deja libre la barra fija de Bestia Fire.
+     La franja en sí no es sticky: al hacer scroll sale del viewport. */
+  .vb-slot {
+    padding-top: var(--announce-h, 38px);
+  }
+
   .vb-banner {
+    display: block;
+    position: relative;
     background: var(--paper);
     color: var(--ink);
-    border-top: 1px solid var(--line-light);
+    text-decoration: none;
     border-bottom: 1px solid var(--line-light);
   }
 
-  .vb-banner__inner {
+  .vb-banner:hover {
+    background: var(--bone);
+  }
+
+  .vb-banner__in {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    justify-content: flex-start;
-    gap: clamp(1rem, 2.5vw, 1.75rem);
-    padding-top: clamp(1rem, 2.2vw, 1.35rem);
-    padding-bottom: clamp(1rem, 2.2vw, 1.35rem);
+    gap: 14px;
+    min-height: 62px;
+    padding-top: 8px;
+    padding-bottom: 8px;
   }
 
-  .vb-banner__logo {
-    width: 148px;
-    height: auto;
+  .vb-logo {
     flex: none;
+    width: auto;
+    height: 46px;
   }
 
-  /* En columna, un flex-basis se lee como altura. El crecimiento
-     horizontal solo aplica en fila (escritorio). */
-  .vb-banner__copy {
-    flex: none;
-    max-width: 62ch;
+  .vb-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
     min-width: 0;
+    line-height: 1.2;
   }
 
-  @media (min-width: 721px) {
-    .vb-banner__copy {
-      flex: 1 1 12rem;
-    }
-  }
-
-  /* En anchos donde el botón quedaría bajo el widget de WhatsApp,
-     se reserva ese margen derecho. En móvil el botón va a la izquierda. */
-  @media (min-width: 721px) and (max-width: 1240px) {
-    .vb-banner .vb-banner__inner {
-      padding-right: calc(var(--pad) + 5.5rem);
-    }
-  }
-
-  .vb-banner__kicker {
-    margin: 0 0 0.3rem;
-    font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    font-weight: 500;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--brass);
-  }
-
-  .vb-banner__text {
-    margin: 0;
-    font-size: 0.98rem;
-    line-height: 1.45;
+  .vb-copy strong {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 400;
     color: var(--ink);
   }
 
-  /* El botón queda junto al texto, no pegado al borde derecho, para no
-     caer debajo del widget de WhatsApp en anchos intermedios. */
-  .vb-banner__cta {
-    position: relative;
-    flex: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    min-height: 44px;
-    padding: 0.7rem 1.15rem;
-    background: var(--pers-deep);
-    color: #fff;
-    font-family: var(--font-body);
-    font-weight: 500;
-    font-size: 0.9rem;
-    line-height: 1.2;
-    border-radius: 4px;
-    text-decoration: none;
-    transition: background 0.2s, transform 0.2s;
+  .vb-line {
+    font-size: 0.84rem;
+    color: var(--ink-soft);
   }
 
-  .vb-banner__cta:hover {
-    background: #9a3517;
-    transform: translateY(-2px);
+  .vb-cta {
+    flex: none;
+    margin-left: auto;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--pers-deep);
+    white-space: nowrap;
+    border-bottom: 1px solid transparent;
+  }
+
+  .vb-banner:hover .vb-cta {
+    border-bottom-color: var(--pers-deep);
   }
 
   .vb-sr {
@@ -139,37 +127,48 @@ import { VALERIO_BAKER_HREF } from '@utils/valerio-baker';
     margin: -1px;
     overflow: hidden;
     clip: rect(0, 0, 0, 0);
-    clip-path: inset(50%);
     white-space: nowrap;
     border: 0;
   }
 
-  @media (max-width: 720px) {
-    .vb-banner__inner {
-      flex-direction: column;
-      align-items: flex-start;
+  @media (max-width: 640px) {
+    .vb-banner__in {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      grid-template-areas: 'logo copy' 'logo cta';
+      align-items: center;
+      column-gap: 10px;
+      row-gap: 2px;
+      min-height: 0;
     }
 
-    .vb-banner__logo {
-      width: 132px;
+    .vb-logo {
+      grid-area: logo;
+      height: 44px;
     }
 
-    .vb-banner__text {
-      font-size: 0.95rem;
+    .vb-copy {
+      grid-area: copy;
     }
-  }
 
-  @media (prefers-reduced-motion: reduce) {
-    .vb-banner__cta {
-      transition: none;
+    .vb-cta {
+      grid-area: cta;
+      justify-self: start;
+      margin-left: 0;
+      font-size: 0.8rem;
     }
-    .vb-banner__cta:hover {
-      transform: none;
+
+    .vb-copy strong {
+      font-size: 1rem;
+    }
+
+    .vb-line {
+      font-size: 0.78rem;
     }
   }
 
   @media print {
-    .vb-banner {
+    .vb-slot {
       display: none;
     }
   }
