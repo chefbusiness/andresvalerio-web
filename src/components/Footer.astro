@@ -1,5 +1,6 @@
 ---
 import { WHATSAPP, WHATSAPP_DISPLAY } from '@utils/contacto';
+import { VALERIO_BAKER_HREF } from '@utils/valerio-baker';
 
 const currentYear = new Date().getFullYear();
 
@@ -22,11 +23,12 @@ const consultoriaLinks = [
   { label: 'Software de gestión', href: '/consultoria/software-gestion/' },
 ];
 
-const proyectosLinks = [
+const proyectosLinks: { label: string; href: string; external?: boolean }[] = [
   { label: 'Valerio Burger Club', href: '/proyectos/valerio-burger-club/' },
   { label: 'Burger Master Academy', href: '/proyectos/burger-master-academy/' },
   { label: 'Catering Fast Good', href: '/proyectos/catering-fast-good/' },
   { label: 'Bestia Fire · Parrilla & Events', href: '/proyectos/bbq-parrilla-events/' },
+  { label: 'Valerio Baker', href: VALERIO_BAKER_HREF, external: true },
 ];
 
 const socialLinks = [
@@ -68,7 +70,16 @@ const socialLinks = [
       <h4 class="footer-col-title">Proyectos</h4>
       <ul>
         {proyectosLinks.map((link) => (
-          <li><a href={link.href}>{link.label}</a></li>
+          <li>
+            <a
+              href={link.href}
+              target={link.external ? '_blank' : undefined}
+              rel={link.external ? 'noopener' : undefined}
+              aria-label={link.external ? `${link.label}, se abre en una pestaña nueva` : undefined}
+            >
+              {link.label}
+            </a>
+          </li>
         ))}
       </ul>
     </div>
