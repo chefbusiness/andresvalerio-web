@@ -1,5 +1,6 @@
 ---
 title: "Cómo diseñar la carta de tu restaurante y ponerle precio en República Dominicana"
+seoTitle: "Cómo diseñar la carta de tu restaurante y ponerle precio | RD"
 description: "Cómo diseñar la carta de tu restaurante y cómo poner precios en la carta con criterio: costo real, food cost objetivo, ITBIS y valor percibido, paso a paso en RD."
 pubDate: 2026-12-28
 heroImage: "/images/chef/andres-cocina.jpg"

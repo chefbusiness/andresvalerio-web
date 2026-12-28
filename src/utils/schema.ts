@@ -89,6 +89,7 @@ interface RecipeLike {
   steps: string[];
   keywords?: string[];
   pubDate: Date;
+  updatedDate?: Date;
 }
 
 const isoDuration = (min: number) => `PT${min}M`;
@@ -108,6 +109,7 @@ export function recipeSchema(data: RecipeLike, slug: string): string {
       url: `${SITE}/sobre-mi/`,
     },
     datePublished: data.pubDate.toISOString().slice(0, 10),
+    dateModified: (data.updatedDate || data.pubDate).toISOString().slice(0, 10),
     recipeCategory: data.category,
     ...(data.cuisine ? { recipeCuisine: data.cuisine } : {}),
     prepTime: isoDuration(data.prepMinutes),
