@@ -38,7 +38,7 @@ const saasContext = SAAS_POR_POST[post.id] ?? 'hub';
 ---
 
 <BaseLayout
-  title={`${data.title} · Blog de Andrés Valerio`}
+  title={data.seoTitle ?? `${data.title} · Blog de Andrés Valerio`}
   description={data.description}
   image={data.heroImage}
   ogType="article"
