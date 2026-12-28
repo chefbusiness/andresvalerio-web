@@ -2,6 +2,7 @@
 title: "Ingeniería de menú: la matriz que ordena tu carta en RD"
 description: "Te explico cómo aplicar la ingeniería de menú en tu restaurante en República Dominicana: clasifica tus platos y sube el margen sin perder clientes."
 pubDate: 2026-07-27
+updatedDate: 2026-12-28
 heroImage: "/images/blog/ingenieria-menu-rd.jpg"
 heroAlt: "Carta de restaurante, libreta con columnas, calculadora y lápiz rojo sobre una mesa de madera en el pase de una cocina oscura, junto a una hamburguesa"
 category: "Rentabilidad"
@@ -76,7 +77,7 @@ Si analizas 10 platos, el umbral de popularidad es (100 ÷ 10) × 0.70 = 7%. Cua
 
 Toma un periodo de análisis de 30 a 90 días. La precisión mejora si evitas meses con picos atípicos que distorsionan la foto real: en República Dominicana, diciembre es una locura y Semana Santa vacía ciertas zonas. Haz el análisis en meses de demanda regular o separa claramente los datos por temporada.
 
-## La matriz: estrellas, caballos de batalla, puzzles y perros
+## La matriz del menu engineering: estrellas, caballos de batalla, puzzles y perros
 
 Con margen y popularidad ya tienes las dos coordenadas. Ubicas cada plato en uno de los cuatro cuadrantes según esté por encima o por debajo del margen de contribución promedio de tu carta y de la popularidad umbral.
 

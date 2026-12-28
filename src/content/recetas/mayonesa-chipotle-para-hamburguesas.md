@@ -2,7 +2,7 @@
 title: "Mayonesa chipotle para hamburguesas"
 description: "Receta de mayonesa chipotle casera, cremosa y ahumada, el aderezo perfecto para tus hamburguesas. El truco del Chef Andrés Valerio con solo dos ingredientes."
 pubDate: 2023-11-15
-updatedDate: 2026-06-03
+updatedDate: 2026-12-28
 heroImage: "/images/recetas/mayonesa-chipotle.jpg"
 heroAlt: "Cuenco de mayonesa chipotle cremosa junto a una hamburguesa casera"
 category: "Salsas"
@@ -73,3 +73,7 @@ Para montarla: tuesta ligeramente el pan, unta mayonesa chipotle en la base, añ
 ## Conclusión
 
 La mayonesa chipotle es el complemento ideal para llevar tus hamburguesas al siguiente nivel: fácil, casera y con ese toque ahumado irresistible. No dudes en probar diferentes proporciones y añadir tu toque personal. — *Chef Andrés Valerio*
+
+## De la salsa de la casa al negocio de hamburguesas
+
+Soy Andrés Valerio, chef y consultor gastronómico en República Dominicana. Una mayonesa chipotle como esta puede ser la salsa de la casa que distingue a una hamburguesería, siempre que salga igual en cada servicio y tenga su costo bien calculado. Si estás pensando en montar o mejorar un negocio así, lee [cómo montar una hamburguesería en República Dominicana](/blog/como-montar-una-hamburgueseria-republica-dominicana/) y [cómo calcular el food cost de tu restaurante](/blog/food-cost-restaurante-republica-dominicana/). Y si quieres saber quién soy y cómo trabajo, pasa por [sobre mí](/sobre-mi/).

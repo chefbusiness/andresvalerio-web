@@ -2,7 +2,7 @@
 title: "Salsa roja para tacos: sencilla y deliciosa"
 description: "Cómo preparar una auténtica salsa roja mexicana para tacos con tomate huaje y chiles tostados. Receta fácil del Chef Andrés Valerio, lista en 10 minutos."
 pubDate: 2023-10-20
-updatedDate: 2026-06-03
+updatedDate: 2026-12-28
 heroImage: "/images/recetas/salsa-roja-tacos.jpg"
 heroAlt: "Cuenco de salsa roja para tacos con chiles secos y cilantro fresco al lado"
 category: "Salsas"
@@ -68,3 +68,7 @@ El nivel de picante es totalmente personalizable. Si la quieres suave, reduce lo
 Más allá de la salsa roja existe la **salsa verde** y muchas otras variantes, cada una con su propia personalidad. Y no te limites a los tacos: úsala en tostadas, enchiladas, quesadillas o sobre un pollo asado para realzar el plato.
 
 ¡Disfruta de tu salsa roja casera! — *Chef Andrés Valerio*
+
+## De la salsa casera a la carta de un restaurante
+
+Soy Andrés Valerio, chef y consultor gastronómico en República Dominicana. Esta salsa la comparto para cocinar en casa, pero en un restaurante una salsa como esta deja de ser solo una receta: necesita su [ficha técnica](/blog/ficha-tecnica-de-cocina-estandarizar-platos/) para salir siempre igual y su escandallo para saber cuánto cuesta de verdad cada porción. Si tienes un negocio y quieres ver quién está detrás de estas recetas, te cuento más [sobre mí](/sobre-mi/). Y si lo que buscas es ordenar lo que vendes, te explico [cómo diseñar la carta de tu restaurante y ponerle precio](/blog/como-disenar-la-carta-de-tu-restaurante-y-ponerle-precio-republica-dominicana/).
