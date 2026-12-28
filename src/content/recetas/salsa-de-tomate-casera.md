@@ -2,7 +2,7 @@
 title: "Salsa de tomate casera, deliciosa y fácil"
 description: "Aprende a hacer una salsa de tomate casera con tomates frescos, paso a paso. La receta base del Chef Andrés Valerio para transformar tus pastas en obras maestras."
 pubDate: 2023-09-12
-updatedDate: 2026-06-03
+updatedDate: 2026-12-28
 heroImage: "/images/recetas/salsa-tomate-casera.jpg"
 heroAlt: "Salsa de tomate casera recién hecha en una cazuela, con tomates frescos y albahaca alrededor"
 category: "Salsas"
@@ -87,3 +87,7 @@ Puedes jugar con la receta añadiendo otras verduras y especias: prueba con bere
 - Ideal para pastas, albóndigas y mucho más.
 
 Espero que disfrutes preparando y degustando tu propia salsa de tomate casera. — *Chef Andrés Valerio*
+
+## De la salsa casera a la carta de un restaurante
+
+Soy Andrés Valerio, chef y consultor gastronómico en República Dominicana. En casa, una salsa de tomate se hace a ojo; en la cocina de un restaurante, cada porción tiene que salir igual y dejar margen. Por eso trabajo con [fichas técnicas](/blog/ficha-tecnica-de-cocina-estandarizar-platos/) y con el [escandallo de cocina](/blog/escandallo-de-cocina-costo-real-por-plato/), que te dice el costo real de cada plato. Si quieres conocer mi trayectoria, aquí te cuento [sobre mí](/sobre-mi/).
